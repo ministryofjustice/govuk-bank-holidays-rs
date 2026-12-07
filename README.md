@@ -86,6 +86,8 @@ a new `jiff` implementation is now the default.
 
 The `PlainDate` trait provides a default implementation for the `as_components` method.
 
+Updated cached bank holidays.
+
 ### 0.3.0
 **Major breaking changes!**
 Bring-your-own date library: the implementation is now customisable

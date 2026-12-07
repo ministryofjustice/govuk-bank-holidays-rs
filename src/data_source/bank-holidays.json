@@ -841,6 +841,54 @@
         "title": "Boxing Day",
         "notes": "",
         "bunting": true
+      },
+      {
+        "date": "2029-01-01",
+        "title": "New Year’s Day",
+        "notes": "",
+        "bunting": true
+      },
+      {
+        "date": "2029-03-30",
+        "title": "Good Friday",
+        "notes": "",
+        "bunting": false
+      },
+      {
+        "date": "2029-04-02",
+        "title": "Easter Monday",
+        "notes": "",
+        "bunting": true
+      },
+      {
+        "date": "2029-05-07",
+        "title": "Early May bank holiday",
+        "notes": "",
+        "bunting": true
+      },
+      {
+        "date": "2029-05-28",
+        "title": "Spring bank holiday",
+        "notes": "",
+        "bunting": true
+      },
+      {
+        "date": "2029-08-27",
+        "title": "Summer bank holiday",
+        "notes": "",
+        "bunting": true
+      },
+      {
+        "date": "2029-12-25",
+        "title": "Christmas Day",
+        "notes": "",
+        "bunting": true
+      },
+      {
+        "date": "2029-12-26",
+        "title": "Boxing Day",
+        "notes": "",
+        "bunting": true
       }
     ]
   },
@@ -1658,6 +1706,12 @@
         "bunting": true
       },
       {
+        "date": "2026-06-15",
+        "title": "World Cup bank holiday",
+        "notes": "",
+        "bunting": true
+      },
+      {
         "date": "2026-08-03",
         "title": "Summer bank holiday",
         "notes": "",
@@ -1785,6 +1839,60 @@
       },
       {
         "date": "2028-12-26",
+        "title": "Boxing Day",
+        "notes": "",
+        "bunting": true
+      },
+      {
+        "date": "2029-01-01",
+        "title": "New Year’s Day",
+        "notes": "",
+        "bunting": true
+      },
+      {
+        "date": "2029-01-02",
+        "title": "2nd January",
+        "notes": "",
+        "bunting": true
+      },
+      {
+        "date": "2029-03-30",
+        "title": "Good Friday",
+        "notes": "",
+        "bunting": false
+      },
+      {
+        "date": "2029-05-07",
+        "title": "Early May bank holiday",
+        "notes": "",
+        "bunting": true
+      },
+      {
+        "date": "2029-05-28",
+        "title": "Spring bank holiday",
+        "notes": "",
+        "bunting": true
+      },
+      {
+        "date": "2029-08-06",
+        "title": "Summer bank holiday",
+        "notes": "",
+        "bunting": true
+      },
+      {
+        "date": "2029-11-30",
+        "title": "St Andrew’s Day",
+        "notes": "",
+        "bunting": true
+      },
+      {
+        "date": "2029-12-25",
+        "title": "Christmas Day",
+        "notes": "",
+        "bunting": true
+      },
+      {
+        "date": "2029-12-26",
         "title": "Boxing Day",
         "notes": "",
         "bunting": true
@@ -2834,6 +2942,66 @@
       },
       {
         "date": "2028-12-26",
+        "title": "Boxing Day",
+        "notes": "",
+        "bunting": true
+      },
+      {
+        "date": "2029-01-01",
+        "title": "New Year’s Day",
+        "notes": "",
+        "bunting": true
+      },
+      {
+        "date": "2029-03-19",
+        "title": "St Patrick’s Day",
+        "notes": "Substitute day",
+        "bunting": true
+      },
+      {
+        "date": "2029-03-30",
+        "title": "Good Friday",
+        "notes": "",
+        "bunting": false
+      },
+      {
+        "date": "2029-04-02",
+        "title": "Easter Monday",
+        "notes": "",
+        "bunting": true
+      },
+      {
+        "date": "2029-05-07",
+        "title": "Early May bank holiday",
+        "notes": "",
+        "bunting": true
+      },
+      {
+        "date": "2029-05-28",
+        "title": "Spring bank holiday",
+        "notes": "",
+        "bunting": true
+      },
+      {
+        "date": "2029-07-12",
+        "title": "Battle of the Boyne (Orangemen’s Day)",
+        "notes": "",
+        "bunting": false
+      },
+      {
+        "date": "2029-08-27",
+        "title": "Summer bank holiday",
+        "notes": "",
+        "bunting": true
+      },
+      {
+        "date": "2029-12-25",
+        "title": "Christmas Day",
+        "notes": "",
+        "bunting": true
+      },
+      {
+        "date": "2029-12-26",
         "title": "Boxing Day",
         "notes": "",
         "bunting": true
