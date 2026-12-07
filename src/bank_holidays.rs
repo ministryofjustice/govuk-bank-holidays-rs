@@ -100,7 +100,7 @@ impl<Date: PlainDate> fmt::Debug for BankHoliday<Date> {
 mod tests {
     use super::*;
 
-    #[cfg(any(feature = "chrono", feature = "time"))]
+    #[cfg(any(feature = "jiff", feature = "chrono", feature = "time"))]
     fn check_bank_holiday<Date: PlainDate>() {
         use serde_json::json;
 
@@ -141,6 +141,12 @@ mod tests {
         assert_eq!(christmas_json.get("title"), Some(&json!("Christmas Day")));
         assert_eq!(christmas_json.get("notes"), Some(&json!("Substitute day")));
         assert_eq!(christmas_json.get("bunting"), Some(&json!(false)));
+    }
+
+    #[cfg(feature = "jiff")]
+    #[test]
+    fn jiff() {
+        check_bank_holiday::<crate::dates::jiff::DateImpl>()
     }
 
     #[cfg(feature = "chrono")]

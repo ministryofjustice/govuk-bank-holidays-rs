@@ -79,6 +79,13 @@ See also:
 History
 -------
 
+### 0.4.0
+**Major breaking changes!**
+`chrono` is unmaintained so, whilst still available as an optional feature,
+a new `jiff` implementation is now the default.
+
+The `PlainDate` trait provides a default implementation for the `as_components` method.
+
 ### 0.3.0
 **Major breaking changes!**
 Bring-your-own date library: the implementation is now customisable

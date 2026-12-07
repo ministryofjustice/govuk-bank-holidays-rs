@@ -15,24 +15,29 @@ async fn main() {
             .from_env_lossy())
         .init();
 
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
+    {
+        let today = jiff::ZonedDateTime::now().date();
+        demo(today).await
+    }
+    #[cfg(all(not(feature = "jiff"), feature = "chrono"))]
     {
         let today = chrono::Local::now().date_naive();
         demo(today).await
     }
-    #[cfg(all(not(feature = "chrono"), feature = "time"))]
+    #[cfg(all(not(feature = "jiff"), not(feature = "chrono"), feature = "time"))]
     {
         let today = time::OffsetDateTime::now_local().expect("cannot get now in local timezone").date();
         demo(today).await
     }
-    #[cfg(not(any(feature = "chrono", feature = "time")))]
+    #[cfg(not(any(feature = "jiff", feature = "chrono", feature = "time")))]
     {
         eprintln!("No date implementation enabled; add chrono or time feature");
         std::process::exit(1);
     }
 }
 
-#[cfg(any(feature = "chrono", feature = "time"))]
+#[cfg(any(feature = "jiff", feature = "chrono", feature = "time"))]
 async fn demo<Date: PlainDate>(today: Date) {
     let mut args = std::env::args();
     let program = args.next()
