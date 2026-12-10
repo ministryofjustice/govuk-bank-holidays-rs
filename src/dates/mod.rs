@@ -7,6 +7,9 @@ use serde::{de, Deserialize, Deserializer, Serialize, Serializer};
 
 use crate::Error;
 
+#[cfg(feature = "jiff")]
+/// [PlainDate] implementation using the `jiff` library.
+pub(crate) mod jiff;
 #[cfg(feature = "chrono")]
 /// [PlainDate] implementation using the `chrono` library.
 pub(crate) mod chrono;
@@ -21,7 +24,9 @@ pub trait PlainDate: Clone + Hash + Eq + Ord + fmt::Debug {
     fn try_from_components(year: i32, month: u8, day: u8) -> Result<Self, Error>;
 
     /// Convert into year, month and day.
-    fn as_components(&self) -> (i32, u8, u8);
+    fn as_components(&self) -> (i32, u8, u8) {
+        (self.year(), self.month(), self.day())
+    }
 
     /// Get the date’s year.
     fn year(&self) -> i32;
@@ -173,7 +178,7 @@ pub(crate) mod tests {
     use super::*;
 
     /// Test `PlainDate` trait methods with implementation; call with 2024-02-29
-    #[cfg(any(feature = "chrono", feature = "time"))]
+    #[cfg(any(feature = "jiff", feature = "chrono", feature = "time"))]
     pub fn check_plain_date_impl<Date: PlainDate>(date: &Date) {
         assert_eq!(date.year(), 2024);
         assert_eq!(date.month(), 2);
@@ -194,7 +199,7 @@ pub(crate) mod tests {
     }
 
     /// Test internal wrapped date methods with implementation
-    #[cfg(any(feature = "chrono", feature = "time"))]
+    #[cfg(any(feature = "jiff", feature = "chrono", feature = "time"))]
     pub fn check_wrapped_date<Date: PlainDate>(wrapped_date: DateWrapper<Date>) {
         let date_json_string = serde_json::to_string(&wrapped_date)
             .expect("failed to serialise date");

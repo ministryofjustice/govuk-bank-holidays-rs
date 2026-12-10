@@ -43,22 +43,27 @@ async fn main() {
     }
 }
 
-#[cfg(feature = "chrono")]
+#[cfg(feature = "jiff")]
+async fn download_to_path(url: &str, path: &str) -> Result<(), &'static str> {
+    download_to_path_impl::<jiff::civil::Date>(url, path).await
+}
+
+#[cfg(all(not(feature = "jiff"), feature = "chrono"))]
 async fn download_to_path(url: &str, path: &str) -> Result<(), &'static str> {
     download_to_path_impl::<chrono::NaiveDate>(url, path).await
 }
 
-#[cfg(all(not(feature = "chrono"), feature = "time"))]
+#[cfg(all(not(feature = "jiff"), not(feature = "chrono"), feature = "time"))]
 async fn download_to_path(url: &str, path: &str) -> Result<(), &'static str> {
     download_to_path_impl::<time::Date>(url, path).await
 }
 
-#[cfg(not(any(feature = "chrono", feature = "time")))]
+#[cfg(not(any(feature = "jiff", feature = "chrono", feature = "time")))]
 async fn download_to_path(_url: &str, _path: &str) -> Result<(), &'static str> {
     Err("No date implementation enabled; add chrono or time feature")
 }
 
-#[cfg(any(feature = "chrono", feature = "time"))]
+#[cfg(any(feature = "jiff", feature = "chrono", feature = "time"))]
 async fn download_to_path_impl<Date: PlainDate>(url: &str, path: &str) -> Result<(), &'static str> {
     let mut data = reqwest::get(url)
         .await

@@ -238,6 +238,12 @@ mod tests {
         assert!(DataSource::<Date>::try_from_json(source3).is_err());
     }
 
+    #[cfg(feature = "jiff")]
+    #[test]
+    fn jiff_data_source() {
+        check_data_source::<crate::dates::jiff::DateImpl>();
+    }
+
     #[cfg(feature = "chrono")]
     #[test]
     fn chrono_data_source() {
@@ -250,7 +256,7 @@ mod tests {
         check_data_source::<crate::dates::time::DateImpl>();
     }
 
-    #[cfg(any(feature = "chrono", feature = "time"))]
+    #[cfg(any(feature = "jiff", feature = "chrono", feature = "time"))]
     async fn custom_loader<Date: PlainDate>() {
         struct NewYearsDays<Date: PlainDate>(PhantomData<Date>);
 
@@ -287,6 +293,12 @@ mod tests {
                 && holiday.title() == "New Year’s Day"
                 && holiday.notes() == if holiday.date().day() > 1 { "Substitute day" } else { "" }
         }));
+    }
+
+    #[cfg(feature = "jiff")]
+    #[tokio::test]
+    async fn jiff_custom_loader() {
+        custom_loader::<crate::dates::jiff::DateImpl>().await;
     }
 
     #[cfg(feature = "chrono")]

@@ -10,31 +10,22 @@ impl PlainDate for DateImpl {
     }
 
     #[inline]
-    fn as_components(&self) -> (i32, u8, u8) {
-        (
-            DateImpl::year(*self),
-            DateImpl::month(*self) as u8,
-            DateImpl::day(*self),
-        )
-    }
-
-    #[inline]
     fn year(&self) -> i32 {
-        DateImpl::year(*self)
+        time::Date::year(*self)
     }
 
     #[inline]
     fn month(&self) -> u8 {
-        DateImpl::month(*self) as u8
+        time::Date::month(*self) as u8
     }
 
     #[inline]
     fn day(&self) -> u8 {
-        DateImpl::day(*self)
+        time::Date::day(*self)
     }
 
     fn weekday(&self) -> Weekday {
-        match DateImpl::weekday(*self) {
+        match time::Date::weekday(*self) {
             time::Weekday::Monday => Weekday::Monday,
             time::Weekday::Tuesday => Weekday::Tuesday,
             time::Weekday::Wednesday => Weekday::Wednesday,

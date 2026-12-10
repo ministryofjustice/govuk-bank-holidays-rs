@@ -20,9 +20,9 @@
 //! ```no_run
 //! use govuk_bank_holidays::prelude::*;
 //!
-//! # #[cfg(feature = "chrono")]
+//! # #[cfg(feature = "jiff")]
 //! # async fn demo() {
-//! let date = chrono::Local::now().date_naive();
+//! let date = jiff::ZonedDateTime::now().date();
 //!
 //! // load bank holidays from GOV.UK
 //! let calendar = BankHolidayCalendar::load().await;
@@ -39,7 +39,8 @@
 //!
 //! ## Swappable date implementation
 //!
-//! - default or `"chrono"` feature will use the [`chrono`](https://crates.io/crates/chrono) crate
+//! - default or `"jiff"` feature will use the [`jiff`](https://crates.io/crates/jiff) crate
+//! - `"chrono"` feature will use the [`chrono`](https://crates.io/crates/chrono) crate
 //! - `"time"` feature will use the [`time`](https://crates.io/crates/time) crate
 //! - implement the [`PlainDate`] trait on your own type to use it
 
@@ -70,13 +71,15 @@ pub mod prelude {
 /// Default URL to load bank holidays from.
 pub const SOURCE_URL: &str = "https://www.gov.uk/bank-holidays.json";
 
-#[cfg(all(test, any(feature = "chrono", feature = "time")))]
+#[cfg(all(test, any(feature = "jiff", feature = "chrono", feature = "time")))]
 mod tests {
     use super::*;
 
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
+    type Date = dates::jiff::DateImpl;
+    #[cfg(all(not(feature = "jiff"), feature = "chrono"))]
     type Date = dates::chrono::DateImpl;
-    #[cfg(all(not(feature = "chrono"), feature = "time"))]
+    #[cfg(all(not(feature = "jiff"), not(feature = "chrono"), feature = "time"))]
     type Date = dates::time::DateImpl;
 
     fn test(calendar: BankHolidayCalendar<Date, MonToFriWorkDays>) {

@@ -12,15 +12,6 @@ impl PlainDate for DateImpl {
     }
 
     #[inline]
-    fn as_components(&self) -> (i32, u8, u8) {
-        (
-            Datelike::year(self),
-            Datelike::month(self) as u8,
-            Datelike::day(self) as u8,
-        )
-    }
-
-    #[inline]
     fn year(&self) -> i32 {
         Datelike::year(self)
     }

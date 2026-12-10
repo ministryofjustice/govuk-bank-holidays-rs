@@ -37,7 +37,7 @@ Developing library
 
 ### Dependencies
 
-- rust 1.75+ (using [rustup](https://rustup.rs/) is recommended)
+- rust 1.85+ (using [rustup](https://rustup.rs/) is recommended)
 - [just](https://just.systems/man/en/) (optional) – for scripted shortcuts, akin to `make`
 
 ### Making changes
@@ -78,6 +78,17 @@ See also:
 
 History
 -------
+
+### 0.4.0
+**Major breaking changes!**
+The minimum supported rust version (MSRV) is now 1.85.
+
+`chrono` is unmaintained so, whilst still available as an optional feature,
+a new `jiff` implementation is now the default.
+
+The `PlainDate` trait provides a default implementation for the `as_components` method.
+
+Updated cached bank holidays.
 
 ### 0.3.0
 **Major breaking changes!**
